@@ -309,7 +309,7 @@ class enrol_select_plugin extends enrol_plugin {
             // Informations du profil utilisateur.
             [$insql, $params] = $DB->get_in_or_equal(array_keys($enrolments), SQL_PARAMS_NAMED, 'inc');
 
-            $sql = "SELECT u.*, uid1.data AS apsolusesame
+            $sql = "SELECT DISTINCT u.*, uid1.data AS apsolusesame
                     FROM {user} u
                 LEFT JOIN {user_info_data} uid1 ON u.id = uid1.userid AND uid1.fieldid = :apsolusesame
                     JOIN {user_enrolments} ue ON u.id = ue.userid
