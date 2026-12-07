@@ -66,10 +66,30 @@ class enrol_select_manage_move_form extends moodleform {
         $mform->addElement('selectyesno', 'notify', 'Envoyer une notification aux étudiants');
         $mform->setType('notify', PARAM_INT);
 
+        $defaultmessage = [];
+        $defaultmessage['text'] = get_moved_to_list_message($to, $from, $previousenrolid !== false);
+        $defaultmessage['format'] = FORMAT_HTML;
+        switch ($to) {
+            case enrol_select_plugin::ACCEPTED:
+                if (empty($instance->customtext1) === false) {
+                    $defaultmessage['text'] = $instance->customtext1;
+                }
+                break;
+            case enrol_select_plugin::MAIN:
+                if (empty($instance->customtext2) === false) {
+                    $defaultmessage['text'] = $instance->customtext2;
+                }
+                break;
+            case enrol_select_plugin::WAIT:
+                if (empty($instance->customtext2) === false) {
+                    $defaultmessage['text'] = $instance->customtext2;
+                }
+                break;
+        }
         $attributes = ['rows' => '15', 'cols' => '50'];
-        $mform->addElement('textarea', 'message', get_string('send_message', 'enrol_select'), $attributes);
-        $mform->setType('message', PARAM_TEXT);
-        $mform->setDefault('message', get_moved_to_list_message($to, $from, $previousenrolid !== false));
+        $mform->addElement('editor', 'message', get_string('send_message', 'enrol_select'), $attributes);
+        $mform->setType('message', PARAM_RAW);
+        $mform->setDefault('message', $defaultmessage);
         $mform->disabledIf('message', 'notify', 'eq', 0);
 
         $mform->addElement('hidden', 'actions', $to);
