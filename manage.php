@@ -54,7 +54,7 @@ if (!$enrolselect = enrol_get_plugin('select')) {
     throw new coding_exception('Can not instantiate enrol_select');
 }
 
-$instances = $DB->get_records('enrol', ['enrol' => 'select', 'courseid' => $course->id], $sort = 'name');
+$instances = $DB->get_records('enrol', ['enrol' => 'select', 'courseid' => $course->id], $sort = 'sortorder');
 
 if (count($instances) === 0) {
     throw new moodle_exception('listnoitem', 'error');
