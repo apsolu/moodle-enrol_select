@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 // The current plugin version (Date: YYYYMMDDXX).
-$plugin->version = 2026111600;
+$plugin->version = 2026120900;
 
-$plugin->release = '5.2.5';
+$plugin->release = '5.2.6';
 
 // Requires Moodle 5.2.0.
 $plugin->requires = 2026042000;
@@ -43,5 +43,5 @@ $plugin->supported = [502, 502];
 
 // This is a list of plugins, this plugin depends on (and their versions).
 $plugin->dependencies = [
-    'local_apsolu' => '2026111600',
+    'local_apsolu' => '2026120900',
 ];
