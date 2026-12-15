@@ -137,8 +137,8 @@ if ($mform->is_cancelled()) {
                 $eventdata->userfrom = $USER;
                 $eventdata->userto = $DB->get_record('user', ['id' => $userid]);
                 $eventdata->subject = get_string('enrolcoursesubject', 'enrol_select', $course);
-                $eventdata->fullmessage = $data->message;
-                $eventdata->fullmessageformat = FORMAT_PLAIN;
+                $eventdata->fullmessage = $data->message['text'];
+                $eventdata->fullmessageformat = $data->message['format'];
                 $eventdata->fullmessagehtml = '';
                 $eventdata->smallmessage = '';
                 $eventdata->notification = 1;
