@@ -47,14 +47,14 @@ if ($hassiteconfig || has_any_capability($capabilities, context_system::instance
         // Inscriptions.
         $ADMIN->add('apsolu', new admin_category('enrol_select', get_string('enrolments', 'enrol')));
 
-        // Inscriptions > Paramètrage par défaut.
-        $label = get_string('default_settings', 'enrol_select');
+        // Inscriptions > Paramètrage par défaut des méthodes d'inscription.
+        $label = get_string('default_settings_for_enrolment_instances', 'enrol_select');
         $url = new moodle_url('/enrol/select/administration.php?tab=settings');
         $page = new admin_externalpage('enrol_select_settings', $label, $url, $capabilities);
         $ADMIN->add('enrol_select', $page);
 
-        // Inscriptions > Paramètrage par lots.
-        $label = get_string('batch_settings', 'enrol_select');
+        // Inscriptions > Paramètrage par lots des méthodes d'inscription.
+        $label = get_string('batch_settings_for_enrolment_instances', 'enrol_select');
         $url = new moodle_url('/enrol/select/administration.php?tab=batch_settings');
         $page = new admin_externalpage('enrol_select_batch_settings', $label, $url, $capabilities);
         $ADMIN->add('enrol_select', $page);
