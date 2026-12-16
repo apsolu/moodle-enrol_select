@@ -29,6 +29,7 @@ $tab = optional_param('tab', 'default_settings', PARAM_TEXT);
 $action = optional_param('action', 'view', PARAM_ALPHA);
 
 $tabslist = [];
+$tabslist['settings'] = 'settings';
 $tabslist['default_settings'] = 'default_settings';
 $tabslist['batch_settings'] = 'batch_settings';
 $tabslist['colleges'] = 'colleges';

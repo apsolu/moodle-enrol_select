@@ -71,7 +71,7 @@ class overview implements renderable, templatable {
      * @return stdClass
      */
     public function export_for_template(renderer_base $output): stdClass {
-        global $CFG, $DB, $OUTPUT;
+        global $CFG, $DB, $OUTPUT, $USER;
 
         $coursetypes = $DB->get_records('apsolu_courses_types');
         $categories = $DB->get_records('course_categories');
@@ -156,6 +156,33 @@ class overview implements renderable, templatable {
 
             $data->course_formats[$formatindex]->activities = array_values($data->course_formats[$formatindex]->activities);
             $data->course_formats = array_values($data->course_formats);
+        }
+
+        if ($data->count_activities === 0) {
+            if (empty(get_config('enrol_select', 'use_a_detailed_no_activities_message')) === true) {
+                // Affiche un message générique si l'option use_a_detailed_no_activities_message n'est pas activée.
+                $data->no_activities_message = get_string('no_activities', 'enrol_select');
+            } else {
+                // Affiche un message particulier si aucune activité n'est disponible selon la situation de l'utilisateur.
+                if (isset($USER->profile['apsolusesame']) === false || empty($USER->profile['apsolusesame']) === true) {
+                    $data->no_activities_message = get_string('your_account_does_not_appear_to_be_valid', 'enrol_select');
+                } else if ($DB->count_records('cohort_members', ['userid' => $USER->id]) === 0) {
+                    if (isset($USER->profile['apsolumaintraining']) && empty($USER->profile['apsolumaintraining']) === false) {
+                        $data->no_activities_message = get_string(
+                            'your_status_XXX_does_not_grant_access_to_any_activities',
+                            'enrol_select',
+                            $USER->profile['apsolumaintraining']
+                        );
+                    } else {
+                        $data->no_activities_message = get_string(
+                            'your_status_does_not_grant_access_to_any_activities',
+                            'enrol_select'
+                        );
+                    }
+                } else {
+                    $data->no_activities_message = get_string('no_activities', 'enrol_select');
+                }
+            }
         }
 
         $data->roles = [];

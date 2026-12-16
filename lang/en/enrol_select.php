@@ -117,6 +117,20 @@ $string['unenrolment_message'] = '<p>Bonjour,</p>
 <p>Au besoin, n’hésitez pas à nous contacter via l’adresse {$a->contact}.</p>
 <p>Cordialement,</p>';
 $string['unvalidated_enrolments'] = 'non validées ({$a->main} et {$a->wait})';
+$string['use_a_detailed_no_activities_message'] = 'Utiliser un message détaillé lorsqu’aucune activité n’est proposée sur la page des inscriptions';
+$string['use_a_detailed_no_activities_message_description'] = '<div class="alert alert-info">
+<p>Si cette option est activée, lorsqu’aucune activité n’est proposée à un utilisateur sur la page des inscriptions, les messages suivants s’afficheront :</p>
+<dl>
+<dt>Si le champ de profil « {$a->apsolusesame} » n’est pas validé</dt>
+<dd class="ps-4">{$a->messsage_type_1}</dd>
+<dt>Si l’utilisateur n’appartient à aucune cohorte et que son champ de profil « {$a->apsolumaintraining1} » est renseigné</dt>
+<dd class="ps-4">{$a->messsage_type_2}</dd>
+<dt>Si l’utilisateur n’appartient à aucune cohorte et que son champ de profil « {$a->apsolumaintraining2} » n’est pas renseigné</dt>
+<dd class="ps-4">{$a->messsage_type_3}</dd>
+<dt>Pour toute autre situation ou si l’option ci-dessus n’est pas activée</dt>
+<dd class="ps-4">{$a->messsage_type_4}</dd>
+</dl>
+</div>';
 $string['warning_changing_calendar_may_result_in_loss_of_data'] = 'Attention ! La modification du calendrier peut entraîner une perte de données (comme par exemple les notes des étudiants).';
 $string['welcome_messages'] = 'Messages de bienvenue';
 $string['x_enrolment_methods_changed'] = '{$a} méthode(s) d’inscription modifiée(s)';
@@ -126,7 +140,10 @@ $string['x_remaining_places'] = '{$a} places restantes';
 $string['x_other_enrolment_s'] = '{$a} autre(s) inscription(s)';
 $string['you_are_on_listname_X'] = 'Vous êtes sur la liste {$a}.';
 $string['you_must_set_a_calendar_so_that_payments_can_apply'] = 'Vous devez définir un calendrier afin que les paiements puissent s’appliquer.';
+$string['your_account_does_not_appear_to_be_valid'] = 'Votre compte informatique ne semble pas être valide. Merci de contacter l’assistance.';
 $string['your_enrolment_has_been_registered'] = 'Votre inscription a été enregistrée.';
+$string['your_status_does_not_grant_access_to_any_activities'] = 'Votre statut permet d’accéder à aucune activité. Merci de contacter l’assistance.';
+$string['your_status_XXX_does_not_grant_access_to_any_activities'] = 'Votre statut « {$a} » permet d’accéder à aucune activité. Merci de contacter l’assistance.';
 $string['your_wish_has_been_registered'] = 'Votre vœu a été enregistré.';
 
 // Permissions.
