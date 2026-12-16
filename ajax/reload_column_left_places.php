@@ -63,10 +63,22 @@ if ($enrol->customint3 == 1) {
     if ($maxmainlist > $countmainlist && $countwaitlist === 0) {
         // Si la liste principale n'est pas complète et que la liste d'attente est vide.
         $count = $maxmainlist - $countmainlist;
-        $leftplacesstr = $count . ' ' . get_string_on_list_x(
-            enrol_select_plugin::MAIN,
-            $count > 1 ? 'places_remaining_on_listname_X' : 'place_remaining_on_listname_X'
-        );
+
+        if ($enrol->customchar3 == enrol_select_plugin::ACCEPTED) {
+            // Affiche le nombre de places restantes sur la liste des acceptés, sans mentionner le nom de la liste.
+            if ($count > 1) {
+                $leftplacesstr = get_string('x_remaining_places', 'enrol_select', $count);
+            } else {
+                $leftplacesstr = get_string('x_remaining_place', 'enrol_select', $count);
+            }
+        } else {
+            // Affiche le nombre de places restants sur la liste principale.
+            $leftplacesstr = $count . ' ' . get_string_on_list_x(
+                enrol_select_plugin::MAIN,
+                $count > 1 ? 'places_remaining_on_listname_X' : 'place_remaining_on_listname_X'
+            );
+        }
+
         $leftplacesstyle = 'success';
     } else if ($maxwaitlist > $countwaitlist) {
         // Si la liste complémentaire n'est pas complète.

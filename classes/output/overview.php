@@ -264,10 +264,23 @@ class overview implements renderable, templatable {
         if ($maxmainlist > $countmainlist && $countwaitlist === 0) {
             // Si la liste principale n'est pas complète et que la liste d'attente est vide.
             $count = $maxmainlist - $countmainlist;
-            $status->left_places_str = $count . ' ' . get_string_on_list_x(
-                enrol_select_plugin::MAIN,
-                $count > 1 ? 'places_remaining_on_listname_X' : 'place_remaining_on_listname_X'
-            );
+
+            // TODO: ajouter une option permettant de laisser le choix d'afficher le nombre de places restantes ou non.
+            if ($enrol->customchar3 == enrol_select_plugin::ACCEPTED) {
+                // Affiche le nombre de places restantes sur la liste des acceptés, sans mentionner le nom de la liste.
+                if ($count > 1) {
+                    $status->left_places_str = get_string('x_remaining_places', 'enrol_select', $count);
+                } else {
+                    $status->left_places_str = get_string('x_remaining_place', 'enrol_select', $count);
+                }
+            } else {
+                // Affiche le nombre de places restants sur la liste principale.
+                $status->left_places_str = $count . ' ' . get_string_on_list_x(
+                    enrol_select_plugin::MAIN,
+                    $count > 1 ? 'places_remaining_on_listname_X' : 'place_remaining_on_listname_X'
+                );
+            }
+
             $status->left_places_style = 'success';
             $status->full_registration = false;
 
